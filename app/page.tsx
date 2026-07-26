@@ -563,17 +563,28 @@ export default function Home() {
                   <article key={category.id} className={category.fun ? "fun-card" : ""}>
                     <span className="category-number">{index + 1}</span>
                     <span className="category-icon">{category.icon}</span>
-                    <div>
+                    <div className="category-name">
                       <h2>{category.name}</h2>
-                      {settings.forbiddenCount > 0 && (
-                        <p>
-                          <b>⊘ Nie wpisuj:</b>{" "}
+                    </div>
+                    {settings.forbiddenCount > 0 && (
+                      <div
+                        className="forbidden-zone"
+                        aria-label={`Nie wpisuj: ${category.answers[roundData.letter]
+                          ?.slice(0, settings.forbiddenCount)
+                          .join(", ")}`}
+                      >
+                        <span className="forbidden-label">⊘ NIE WPISUJ</span>
+                        <div className="forbidden-pills">
                           {category.answers[roundData.letter]
                             ?.slice(0, settings.forbiddenCount)
-                            .join(" · ")}
-                        </p>
-                      )}
-                    </div>
+                            .map((answer) => (
+                              <span className="forbidden-pill" key={answer}>
+                                {answer}
+                              </span>
+                            ))}
+                        </div>
+                      </div>
+                    )}
                     {category.fun && <span className="creative-label">KREATYWNA</span>}
                   </article>
                 ))}

@@ -856,12 +856,12 @@ select:focus-visible {
 
 .category-list article {
   position: relative;
-  min-height: 112px;
-  padding: 15px 17px;
+  min-height: 118px;
+  padding: 14px 16px;
   display: grid;
-  grid-template-columns: auto auto 1fr auto;
+  grid-template-columns: auto auto minmax(180px, 0.78fr) minmax(260px, 1.22fr);
   align-items: center;
-  gap: 15px;
+  gap: 14px;
   border: 2px solid var(--line);
   border-radius: 16px;
   background: var(--paper);
@@ -894,7 +894,7 @@ select:focus-visible {
 }
 
 .category-list h2 {
-  margin: 0 0 8px;
+  margin: 0;
   font-family: Georgia, serif;
   font-size: clamp(19px, 1.55vw, 27px);
   line-height: 1.15;
@@ -905,18 +905,71 @@ select:focus-visible {
   min-width: 0;
 }
 
-.category-list p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 12px;
+.category-name {
+  padding-right: 4px;
 }
 
-.category-list p b {
-  color: #a84537;
+.forbidden-zone {
+  min-width: 0;
+  padding-left: 15px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 11px;
+  border-left: 2px dashed #d9b3aa;
+}
+
+.forbidden-label {
+  color: #8e3b31;
+  font-size: 11px;
+  font-weight: 950;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  text-align: right;
+}
+
+.forbidden-pills {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.forbidden-pill {
+  min-height: 50px;
+  padding: 8px 15px 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #a84537;
+  border-radius: 12px;
+  color: #732b22;
+  background: #ffdcd3;
+  box-shadow: 0 5px 0 #d5a097;
+  font-size: clamp(20px, 1.7vw, 28px);
+  font-weight: 950;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.fun-card .forbidden-zone {
+  border-left-color: #dec36d;
+}
+
+.fun-card .forbidden-pill {
+  border-color: #8b6223;
+  color: #604112;
+  background: #fff0b7;
+  box-shadow: 0 4px 0 #ddc265;
 }
 
 .creative-label {
-  align-self: flex-start;
+  position: absolute;
+  top: 7px;
+  right: 7px;
   padding: 5px 7px;
   border-radius: 6px;
   color: #705400;
@@ -1610,14 +1663,33 @@ select:focus-visible {
     gap: 10px;
   }
 
-  .creative-label {
-    position: absolute;
-    top: 7px;
-    right: 7px;
+  .category-name {
+    padding-right: 45px;
   }
 
   .category-list h2 {
     padding-right: 12px;
+  }
+
+  .forbidden-zone {
+    grid-column: 2 / -1;
+    padding: 10px 0 0;
+    grid-template-columns: auto 1fr;
+    border-left: 0;
+    border-top: 2px dashed #d9b3aa;
+  }
+
+  .forbidden-label {
+    text-align: left;
+  }
+
+  .forbidden-pills {
+    justify-content: flex-start;
+  }
+
+  .forbidden-pill {
+    min-height: 44px;
+    font-size: clamp(18px, 5.4vw, 23px);
   }
 
   .timer-panel {
