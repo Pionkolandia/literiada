@@ -343,10 +343,12 @@ export default function Home() {
               </p>
               <div className="hero-actions">
                 <button className="primary large" onClick={() => setScreen("setup")}>
-                  Nowa gra <span>→</span>
+                  <span className="action-label">Nowa gra</span>
+                  <span className="action-arrow" aria-hidden="true">→</span>
                 </button>
                 <button className="secondary large" onClick={startGame}>
-                  ▶ Szybka runda
+                  <span className="action-icon" aria-hidden="true">▶</span>
+                  <span className="action-label">Szybka runda</span>
                 </button>
               </div>
               <div className="trust-row">
@@ -565,6 +567,7 @@ export default function Home() {
                     <span className="category-icon">{category.icon}</span>
                     <div className="category-name">
                       <h2>{category.name}</h2>
+                      {category.fun && <span className="creative-label">KREATYWNA</span>}
                     </div>
                     {settings.forbiddenCount > 0 && (
                       <div
@@ -585,7 +588,6 @@ export default function Home() {
                         </div>
                       </div>
                     )}
-                    {category.fun && <span className="creative-label">KREATYWNA</span>}
                   </article>
                 ))}
               </div>
